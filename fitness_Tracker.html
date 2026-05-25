@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitTrack</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: sans-serif; background:#f4f4f4; color:#222; }
+nav { background:#2e7d32; color:#fff; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; }
+nav a { color:#fff; text-decoration:none; margin-left:1rem; font-size:.9rem; }
+.hero { background:#388e3c; color:#fff; text-align:center; padding:3rem 1rem; }
+.hero h1 { font-size:2rem; } .hero p { margin-top:.5rem; opacity:.85; }
+.container { max-width:900px; margin:2rem auto; padding:0 1rem; }
+h2 { font-size:1.3rem; margin-bottom:1rem; color:#2e7d32; border-left:4px solid #2e7d32; padding-left:.6rem; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin-bottom:2rem; }
+.card { background:#fff; border-radius:10px; padding:1rem; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+.card h3 { font-size:.95rem; margin-bottom:.4rem; }
+.card p { font-size:.82rem; color:#666; }
+.badge { display:inline-block; font-size:.72rem; padding:.2rem .6rem; border-radius:20px; margin-top:.5rem; }
+.green { background:#e8f5e9; color:#2e7d32; } .amber { background:#fff8e1; color:#e65100; } .red { background:#fce4ec; color:#c62828; }
+.tab-row { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem; }
+.tab { padding:.4rem 1rem; border:1px solid #ccc; border-radius:20px; background:#fff; cursor:pointer; font-size:.85rem; }
+.tab.on { background:#2e7d32; color:#fff; border-color:#2e7d32; }
+.ex { display:none; } .ex.on { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:1rem; }
+.meal { background:#fff; border-radius:10px; padding:1rem; box-shadow:0 1px 4px rgba(0,0,0,.08); margin-bottom:.8rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
+.meal-name { font-weight:600; font-size:.9rem; }
+.meal-meta { font-size:.78rem; color:#888; }
+.kcal { font-size:.82rem; font-weight:600; color:#2e7d32; }
+.bmi-box { background:#fff; border-radius:10px; padding:1.5rem; box-shadow:0 1px 4px rgba(0,0,0,.08); max-width:420px; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+label { font-size:.82rem; color:#555; display:block; margin-bottom:.3rem; }
+input { width:100%; padding:.5rem; border:1px solid #ddd; border-radius:6px; font-size:.9rem; }
+button { width:100%; padding:.65rem; background:#2e7d32; color:#fff; border:none; border-radius:6px; font-size:.95rem; cursor:pointer; }
+button:hover { background:#1b5e20; }
+#result { margin-top:1rem; padding:1rem; border-radius:8px; text-align:center; display:none; }
+#bnum { font-size:2.2rem; font-weight:700; }
+footer { text-align:center; padding:1.5rem; font-size:.82rem; color:#999; margin-top:2rem; background:#fff; }
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>💪 FitTrack</strong>
+  <div>
+    <a href="#workouts">Workouts</a>
+    <a href="#exercises">Exercises</a>
+    <a href="#diet">Diet</a>
+    <a href="#bmi">BMI</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Your Simple Fitness Tracker</h1>
+  <p>Workouts · Diet Plans · Exercise Guides · BMI Calculator</p>
+</div>
+
+<div class="container">
+
+  <section id="workouts" style="margin-bottom:2rem">
+    <h2>Workout Plans</h2>
+    <div class="cards">
+      <div class="card"><h3>💪 Strength</h3><p>Build muscle with compound lifts 4 days/week.</p><span class="badge amber">Intermediate</span></div>
+      <div class="card"><h3>🏃 Cardio</h3><p>Burn fat with running, cycling and HIIT sessions.</p><span class="badge green">Beginner</span></div>
+      <div class="card"><h3>🧘 Flexibility</h3><p>Yoga and stretching for mobility and recovery.</p><span class="badge green">Beginner</span></div>
+      <div class="card"><h3>🔥 Full Body</h3><p>Hit every muscle group 3 days a week.</p><span class="badge red">Advanced</span></div>
+    </div>
+  </section>
+
+  <section id="exercises" style="margin-bottom:2rem">
+    <h2>Exercise Guide</h2>
+    <div class="tab-row">
+      <button class="tab on" onclick="show('chest',this)">Chest</button>
+      <button class="tab" onclick="show('back',this)">Back</button>
+      <button class="tab" onclick="show('legs',this)">Legs</button>
+      <button class="tab" onclick="show('cardio',this)">Cardio</button>
+      <button class="tab" onclick="show('core',this)">Core</button>
+    </div>
+    <div id="chest" class="ex on">
+      <div class="card"><h3>Bench Press</h3><p>4×10 reps</p><span class="badge amber">Intermediate</span></div>
+      <div class="card"><h3>Push-Ups</h3><p>3×20 reps</p><span class="badge green">Beginner</span></div>
+      <div class="card"><h3>Incline Press</h3><p>4×12 reps</p><span class="badge amber">Intermediate</span></div>
+      <div class="card"><h3>Cable Flyes</h3><p>3×15 reps</p><span class="badge red">Advanced</span></div>
+    </div>
+    <div id="back" class="ex">
+      <div class="card"><h3>Pull-Ups</h3><p>4×8 reps</p><span class="badge amber">Intermediate</span></div>
+      <div class="card"><h3>Barbell Row</h3><p>4×10 reps</p><span class="badge red">Advanced</span></div>
+      <div class="card"><h3>Lat Pulldown</h3><p>3×12 reps</p><span class="badge green">Beginner</span></div>
+      <div class="card"><h3>Deadlift</h3><p>3×6 reps</p><span class="badge red">Advanced</span></div>
+    </div>
+    <div id="legs" class="ex">
+      <div class="card"><h3>Squats</h3><p>4×10 reps</p><span class="badge amber">Intermediate</span></div>
+      <div class="card"><h3>Lunges</h3><p>3×12 each</p><span class="badge green">Beginner</span></div>
+      <div class="card"><h3>Leg Press</h3><p>4×15 reps</p><span class="badge green">Beginner</span></div>
+      <div class="card"><h3>Romanian DL</h3><p>4×10 reps</p><span class="badge amber">Intermediate</span></div>
+    </div>
+    <div id="cardio" class="ex">
+      <div class="card"><h3>Running</h3><p>30–45 min</p><span class="badge green">All levels</span></div>
+      <div class="card"><h3>Jump Rope</h3><p>3×5 min</p><span class="badge amber">Intermediate</span></div>
+      <div class="card"><h3>HIIT</h3><p>20 min</p><span class="badge red">Advanced</span></div>
+      <div class="card"><h3>Cycling</h3><p>45–60 min</p><span class="badge green">Beginner</span></div>
+    </div>
+    <div id="core" class="ex">
+      <div class="card"><h3>Plank</h3><p>3×60 sec</p><span class="badge green">Beginner</span></div>
+      <div class="card"><h3>Crunches</h3><p>3×25 reps</p><span class="badge green">Beginner</span></div>
+      <div class="card"><h3>Russian Twists</h3><p>3×20 reps</p><span class="badge amber">Intermediate</span></div>
+      <div class="card"><h3>Leg Raises</h3><p>3×15 reps</p><span class="badge amber">Intermediate</span></div>
+    </div>
+  </section>
+
+  <section id="diet" style="margin-bottom:2rem">
+    <h2>Daily Diet Plan (2000 kcal)</h2>
+    <div class="meal"><div><div class="meal-name">🌅 Breakfast — Oats, Eggs & Banana</div><div class="meal-meta">Steel-cut oats · 2 boiled eggs · 1 banana</div></div><span class="kcal">480 kcal</span></div>
+    <div class="meal"><div><div class="meal-name">🍎 Snack — Greek Yogurt & Almonds</div><div class="meal-meta">Full-fat Greek yogurt · handful of almonds</div></div><span class="kcal">240 kcal</span></div>
+    <div class="meal"><div><div class="meal-name">🍽️ Lunch — Chicken Rice Bowl</div><div class="meal-meta">150g chicken breast · brown rice · mixed veggies</div></div><span class="kcal">520 kcal</span></div>
+    <div class="meal"><div><div class="meal-name">🏋️ Pre-Workout — Banana & Peanut Butter</div><div class="meal-meta">1 banana · 2 tbsp natural peanut butter</div></div><span class="kcal">200 kcal</span></div>
+    <div class="meal"><div><div class="meal-name">🌙 Dinner — Salmon & Veggies</div><div class="meal-meta">Grilled salmon · steamed broccoli · sweet potato</div></div><span class="kcal">480 kcal</span></div>
+  </section>
+
+  <section id="bmi" style="margin-bottom:2rem">
+    <h2>BMI Calculator</h2>
+    <div class="bmi-box">
+      <div class="row">
+        <div><label>Height (cm)</label><input id="h" type="number" placeholder="e.g. 175"></div>
+        <div><label>Weight (kg)</label><input id="w" type="number" placeholder="e.g. 70"></div>
+      </div>
+      <button onclick="calc()">Calculate BMI</button>
+      <div id="result">
+        <div id="bnum"></div>
+        <div id="bcat" style="font-size:.95rem;margin-top:.3rem;"></div>
+        <div id="btip" style="font-size:.8rem;color:#666;margin-top:.4rem;"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>FitTrack — Stay Consistent, Stay Strong 💪</footer>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.ex').forEach(e => e.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+function calc() {
+  const h = +document.getElementById('h').value;
+  const w = +document.getElementById('w').value;
+  if (!h || !w) return alert('Enter height and weight.');
+  const b = (w / (h/100)**2).toFixed(1);
+  const [cat, color, tip] =
+    b < 18.5 ? ['Underweight','#1565c0','Increase calorie intake with nutrient-rich foods.'] :
+    b < 25   ? ['Normal Weight ✓','#2e7d32','Great! Keep up your current habits.'] :
+    b < 30   ? ['Overweight','#e65100','Try a calorie deficit with regular cardio.'] :
+               ['Obese','#c62828','Consult a healthcare provider for guidance.'];
+  const r = document.getElementById('result');
+  r.style.display = 'block'; r.style.background = color+'18'; r.style.border = '1px solid '+color+'44';
+  document.getElementById('bnum').textContent = b; document.getElementById('bnum').style.color = color;
+  document.getElementById('bcat').textContent = cat; document.getElementById('bcat').style.color = color;
+  document.getElementById('btip').textContent = tip;
+}
+</script>
+</body>
+</html>
